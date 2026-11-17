@@ -509,7 +509,7 @@ const isoOf = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v) : "";
 function shape(data) {
   const members = data.members.map(r => ({
     name: String(pick(r, "membername", "name")).trim(), mkey: monthKey(pick(r, "month")), agreed: num(pick(r, "agreed"))
-  })).filter(r => r.name && r.mkey);
+  })).filter(r => r.name && r.mkey && norm(r.name) !== norm(TRANSFER_NAME));   // the Red Dragon fund is never a member
   const payments = data.payments.map(r => {
     const date = isoOf(pick(r, "date"));
     return { name: String(pick(r, "membername", "name")).trim(), date, mkey: monthKey(date) || monthKey(pick(r, "month")),
