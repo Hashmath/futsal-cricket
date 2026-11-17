@@ -837,9 +837,11 @@ function wireForm(id, build, describe, after) {
     if (!$("pin").value) { showSave("Enter the admin PIN at the top first.", "bad"); $("pin").focus(); return; }
     const p = build(Object.fromEntries(new FormData(form)));
     queueSave(p, describe(p));
-    const keep = {}; ["date", "month"].forEach(n => { if (form.elements[n]) keep[n] = form.elements[n].value; });
     form.reset();
-    Object.entries(keep).forEach(([n, v]) => form.elements[n].value = v);
+    // Back to today (and this month) for the next entry; a past date only applies to the entry it was chosen for.
+    const now = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString();
+    if (form.elements.date) form.elements.date.value = now.slice(0, 10);
+    if (form.elements.month) form.elements.month.value = now.slice(0, 7);
     if (after) after(form);
   });
 }
