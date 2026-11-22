@@ -255,7 +255,6 @@
     <div class="kpis">
       <div class="kpi" style="--c:var(--lime)"><div class="k">Collected</div><div class="v num" id="kIn">–</div></div>
       <div class="kpi" style="--c:var(--orange)"><div class="k">Spent</div><div class="v num" id="kOut">–</div></div>
-      <div class="kpi" style="--c:var(--pink)"><div class="k">Still to collect</div><div class="v num" id="kDue">–</div></div>
       <div class="kpi" style="--c:var(--teal)"><div class="k">Sessions booked</div><div class="v num" id="kSessions">–</div></div>
     </div>
   </div>
@@ -572,7 +571,6 @@ function render(data) {
     (transferred ? `, including LKR ${fmt(transferred)} from the Red Dragon fund` : "");
   $("kIn").textContent = fmt(totIn);
   $("kOut").textContent = fmt(totOut);
-  $("kDue").textContent = fmt(totDue);
   $("kSessions").textContent = fmt(sessions);
 
   // Current month = this calendar month if it has data, else the latest month with members
