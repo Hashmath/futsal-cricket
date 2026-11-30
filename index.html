@@ -229,6 +229,52 @@
   footer .l3 { color: #7D88AA; font-size: 12px; margin-top: 12px; }
 
   @media (prefers-reduced-motion: reduce) { .fill, .mcol .b { transition: none; } }
+
+  /* ================= Reports ================= */
+  .rpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 0 16px 14px; }
+  .rpick button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); font: 700 13.5px "Inter", Arial, sans-serif; }
+  .rpick button .e { font-size: 20px; }
+  .rpick button small { font-weight: 500; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+  .rpick button[aria-pressed="true"] { border-color: var(--teal); background: #EEF9F7; box-shadow: 0 0 0 2px rgba(23,195,178,.35); }
+  .rform { padding-top: 0 !important; }
+  .rbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .btn.ghostb { background: #fff; color: var(--navy-700); border: 1px solid var(--line); }
+  .rmsg { font-size: 13px; color: var(--muted); }
+  .rwrap { margin-bottom: 18px; }
+  .paper { max-width: 794px; margin: 0 auto; background: #fff; color: #121A33; padding: 36px 40px; border-radius: 6px; box-shadow: 0 6px 24px rgba(10,20,48,.12); font: 12.5px/1.45 "Inter", Arial, sans-serif; }
+  .paper h1 { font: 700 24px "Rajdhani", Arial, sans-serif; text-transform: uppercase; letter-spacing: .4px; margin: 0; }
+  .paper .rhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 3px solid #17C3B2; padding-bottom: 12px; margin-bottom: 16px; }
+  .paper .rsub { color: #5E6784; margin-top: 4px; }
+  .paper .rbrand { text-align: right; font-size: 11px; color: #5E6784; }
+  .paper .rbrand b { display: block; color: #1A2B5E; font: 700 15px "Rajdhani", Arial, sans-serif; text-transform: uppercase; }
+  .paper h2 { font: 700 15px "Rajdhani", Arial, sans-serif; text-transform: uppercase; letter-spacing: .4px; color: #1A2B5E; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #DFE4F0; }
+  .paper .kp { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .paper .kp div { border: 1px solid #DFE4F0; border-radius: 8px; padding: 8px 10px; background: #F6F8FD; }
+  .paper .kp span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .6px; color: #5E6784; }
+  .paper .kp b { font: 700 17px "Rajdhani", Arial, sans-serif; }
+  .paper .tw { overflow-x: auto; }
+  .paper table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  .paper th, .paper td { padding: 5px 8px; border-bottom: 1px solid #EEF1F8; text-align: left; vertical-align: top; }
+  .paper th { background: #EEF2FA; font-size: 10.5px; text-transform: uppercase; letter-spacing: .4px; color: #40486A; }
+  .paper td.r, .paper th.r { text-align: right; white-space: nowrap; }
+  .paper tr.tot td { font-weight: 700; background: #F6F8FD; border-top: 2px solid #D5DCEC; }
+  .paper .pos { color: #0E8F83; } .paper .neg { color: #D23C3C; }
+  .paper .tag { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #EEF1F8; }
+  .paper .tag.ok { background: #DDF5F2; color: #0E8F83; } .paper .tag.no { background: #FDE6E6; color: #B42828; } .paper .tag.cr { background: #DCEBFB; color: #1F5A97; }
+  .paper .note { color: #5E6784; font-size: 11px; margin-top: 6px; }
+  .paper .rfoot { margin-top: 24px; padding-top: 8px; border-top: 1px solid #DFE4F0; font-size: 10.5px; color: #7D88AA; display: flex; justify-content: space-between; }
+  .paper tr, .paper .kp, .paper h2 { page-break-inside: avoid; break-inside: avoid; }
+  @media (max-width: 600px) { .paper { padding: 22px 16px; } .paper .rhead { flex-direction: column; align-items: flex-start; } .paper .rbrand { text-align: left; } }
+  .paper.fixed { width: 794px !important; max-width: none !important; padding: 36px 40px !important; }
+  .paper.fixed .kp { grid-template-columns: repeat(4, 1fr); }
+  .paper.fixed .rhead { flex-direction: row !important; align-items: flex-end !important; } .paper.fixed .rbrand { text-align: right !important; }
+  .paper.fixed .tw { overflow: visible; }
+  @media print {
+    body * { visibility: hidden !important; }
+    #rPaper, #rPaper * { visibility: visible !important; }
+    #rPaper { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; padding: 0; border-radius: 0; }
+    @page { size: A4; margin: 12mm; }
+  }
 </style>
 </head>
 <body>
@@ -267,6 +313,7 @@
     <button class="tab" role="tab" aria-selected="false" data-tab="members">Members</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="payments">Payments</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="expenses">Expenses</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="reports">Reports</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="admin" id="adminTabBtn" hidden>Admin</button>
   </div>
 </nav>
@@ -359,6 +406,27 @@
   </div>
 
   <!-- ADMIN (only shown when the page is opened with ?admin) -->
+  <!-- REPORTS -->
+  <div id="tab-reports" hidden>
+    <section class="panel">
+      <div class="phead"><h2>Reports</h2><span class="aside">View, print or download as PDF</span></div>
+      <div class="rpick" id="rPick" role="group" aria-label="Choose a report"></div>
+      <form class="admin rform" id="rForm">
+        <label id="rMonthWrap">Month<select id="rMonth"></select></label>
+        <label id="rFromWrap">From<select id="rFrom"></select></label>
+        <label id="rToWrap">To<select id="rTo"></select></label>
+        <label id="rMemWrap">Member<select id="rMem"></select></label>
+        <div class="actions"><button class="btn" type="submit">Create report</button></div>
+      </form>
+    </section>
+    <div class="rbar" id="rBar" hidden>
+      <button class="btn" type="button" id="rPdf">⬇ Download PDF</button>
+      <button class="btn ghostb" type="button" id="rPrint">🖨 Print</button>
+      <span class="rmsg" id="rMsg"></span>
+    </div>
+    <div class="rwrap"><div id="rPaper" class="paper" hidden></div></div>
+  </div>
+
   <div id="tab-admin" hidden>
     <div class="save-status" id="saveStatus" role="status" aria-live="polite" hidden></div>
     <section class="panel">
@@ -910,10 +978,148 @@ function prepareBooking(afterSave) {
   $("expAmount").required = !free;
 }
 
+/* ===== Reports ===== */
+const REPORTS = [
+  { id: "month", e: "📅", t: "Monthly report", d: "One month: members, payments, expenses, bookings", month: true },
+  { id: "period", e: "📊", t: "Period summary", d: "Month by month: collected, spent, net, balance", range: true },
+  { id: "member", e: "👤", t: "Member statement", d: "One member: agreed, paid and balance by month", range: true, member: true },
+  { id: "dues", e: "🧾", t: "Outstanding dues", d: "Who still has to pay, and for which months" },
+  { id: "expenses", e: "🏟️", t: "Expenses & bookings", d: "Spending by category, sessions and free bookings", range: true },
+  { id: "payments", e: "💵", t: "Payments received", d: "Every payment, including Red Dragon transfers", range: true }
+];
+let rType = "month";
+function initReports() {
+  if (!state) return;
+  $("rPick").innerHTML = REPORTS.map(r => `<button type="button" data-r="${r.id}" aria-pressed="${r.id === rType}"><span class="e">${r.e}</span>${r.t}<small>${r.d}</small></button>`).join("");
+  const ks = [...state.months].reverse(), cur = ks[0] || "";
+  const fill = (id, keep) => $(id).innerHTML = ks.map(k => `<option value="${k}"${k === keep ? " selected" : ""}>${mLong(k)}</option>`).join("");
+  fill("rMonth", $("rMonth").value || cur); fill("rFrom", $("rFrom").value || ks[Math.min(5, ks.length - 1)]); fill("rTo", $("rTo").value || cur);
+  const names = [...new Map(state.members.map(m => [norm(m.name), m.name.trim()])).values()].sort((a, b) => a.localeCompare(b));
+  $("rMem").innerHTML = names.map(n => `<option value="${esc(n)}"${n === $("rMem").value ? " selected" : ""}>${esc(titleCase(n))}</option>`).join("");
+  const r = REPORTS.find(x => x.id === rType);
+  $("rMonthWrap").hidden = !r.month; $("rFromWrap").hidden = $("rToWrap").hidden = !r.range; $("rMemWrap").hidden = !r.member;
+}
+$("rPick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; rType = b.dataset.r; initReports(); });
+$("rForm").addEventListener("submit", e => { e.preventDefault(); buildReport(); });
+
+const rf = v => (v < 0 ? "−" : "") + fmt(Math.abs(v));
+const rc = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
+const tbl = (head, rows, foot) => `<div class="tw"><table><thead><tr>${head.map(h => `<th${h[0] === ">" ? ' class="r"' : ""}>${h.replace(/^>/, "")}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${head.length}">Nothing in this period.</td></tr>`}</tbody>${foot ? `<tfoot>${foot}</tfoot>` : ""}</table></div>`;
+const tr = (cells, cls = "") => `<tr class="${cls}">${cells.map(c => typeof c === "object" ? `<td class="${c.c || ""}">${c.v}</td>` : `<td>${c}</td>`).join("")}</tr>`;
+const nm = (v, x = "") => ({ v: rf(v), c: "r " + x });
+const kp = items => `<div class="kp">${items.map(([l, v, c]) => `<div><span>${l}</span><b class="${c || ""}">${v}</b></div>`).join("")}</div>`;
+const between = (a, b) => state.months.filter(k => k >= (a < b ? a : b) && k <= (a < b ? b : a));
+const stTag = s => `<span class="tag ${s === "Paid" ? "ok" : s === "Credit" ? "cr" : "no"}">${LABEL[s]}</span>`;
+
+function buildReport() {
+  const r = REPORTS.find(x => x.id === rType);
+  const ks = r.month ? [$("rMonth").value] : r.range ? between($("rFrom").value, $("rTo").value) : state.months;
+  const body = ({ month: repMonth, period: repPeriod, member: repMember, dues: repDues, expenses: repExpenses, payments: repPayments })[r.id](ks);
+  const period = r.month ? mLong(ks[0]) : r.range ? (ks.length ? `${mLong(ks[0])} – ${mLong(ks[ks.length - 1])}` : "") : "As of " + dLabel(new Date().toISOString().slice(0, 10));
+  const now = new Date();
+  $("rPaper").innerHTML = `<div class="rhead"><div><h1>${r.t}${r.member ? " · " + esc(titleCase($("rMem").value)) : ""}</h1><div class="rsub">${period} · All amounts in LKR</div></div>
+      <div class="rbrand"><b>🏏 Futsal &amp; Cricket</b>Club fund</div></div>${body}
+    <div class="rfoot"><span>Generated ${dLabel(localISODate())}, ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}</span><span>Futsal &amp; Cricket club fund</span></div>`;
+  $("rPaper").hidden = false; $("rBar").hidden = false; $("rMsg").textContent = "";
+  $("rPaper").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+const localISODate = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+// 1. One month
+function repMonth([k]) {
+  const s = monthStats(k), pays = state.payments.filter(p => p.mkey === k), exps = state.expenses.filter(e => e.mkey === k);
+  const free = exps.filter(e => e.free).length, tr2 = pays.filter(p => isTransfer(p.name)).reduce((a, p) => a + p.amount, 0);
+  const order = { Pending: 0, Paid: 1, Credit: 2 };
+  const mm = [...s.mm].sort((a, b) => (isRegular(b.name) - isRegular(a.name)) || order[a.status] - order[b.status] || a.name.localeCompare(b.name));
+  return kp([["Expected", rf(s.expected)], ["Collected", rf(s.collected), "pos"], ["Spent", rf(s.spent), "neg"], ["Net", rf(s.collected - s.spent), rc(s.collected - s.spent)]]) +
+    `<div class="note">${s.paidCount} of ${s.mm.length} members paid · ${s.sessions} sessions booked${free ? ` (${free} free)` : ""}${tr2 ? ` · includes ${fmt(tr2)} from the Red Dragon fund` : ""}</div>` +
+    `<h2>Members</h2>` + tbl(["Member", "Type", ">Agreed", ">Paid", ">Due", "Status"], mm.map(m => tr([esc(titleCase(m.name)), isRegular(m.name) ? "Regular" : "Occasional", nm(m.agreed), nm(m.paid), m.due ? nm(m.due, "neg") : { v: "", c: "r" }, stTag(m.status)])),
+      tr(["Total", "", nm(s.expected), nm(s.mm.reduce((a, m) => a + m.paid, 0)), nm(s.mm.reduce((a, m) => a + m.due, 0)), ""], "tot")) +
+    `<h2>Payments</h2>` + tbl(["Paid on", "From", "Notes", ">Amount"], pays.sort((a, b) => (a.actual || "").localeCompare(b.actual || "")).map(p => tr([dLabel(p.actual), esc(titleCase(p.name)), esc(isTransfer(p.name) ? "Transfer from Red Dragon fund" : p.notes), nm(p.amount)])), tr(["Total", "", "", nm(s.collected)], "tot")) +
+    `<h2>Expenses</h2>` + tbl(["Date", "Description", "Category", ">Booking", ">Amount"], exps.sort((a, b) => a.date.localeCompare(b.date)).map(e => tr([dLabel(e.date), esc(e.desc), esc(e.cat), { v: e.bookingNo ? `#${e.bookingNo}` : "", c: "r" }, e.free ? { v: "FREE", c: "r pos" } : nm(e.amount)])), tr(["Total", "", "", { v: "", c: "r" }, nm(s.spent)], "tot"));
+}
+// 2. Period summary
+function repPeriod(ks) {
+  // Balance before the period: everything collected minus spent in earlier months
+  const before = state.months.filter(k => k < ks[0]).reduce((a, k) => { const s = monthStats(k); return a + s.collected - s.spent; }, 0);
+  let run = before, T = { exp: 0, col: 0, sp: 0, ses: 0, free: 0 };
+  const rows = ks.map(k => { const s = monthStats(k), free = state.expenses.filter(e => e.mkey === k && e.free).length; run += s.collected - s.spent;
+    T.exp += s.expected; T.col += s.collected; T.sp += s.spent; T.ses += s.sessions; T.free += free;
+    return tr([mLong(k), { v: `${s.paidCount}/${s.mm.length}`, c: "r" }, nm(s.expected), nm(s.collected), nm(s.spent), { v: s.sessions + (free ? ` (${free} free)` : ""), c: "r" }, nm(s.collected - s.spent, rc(s.collected - s.spent)), nm(run, rc(run))]); });
+  const transfers = state.payments.filter(p => isTransfer(p.name) && ks.includes(p.mkey)).reduce((a, p) => a + p.amount, 0);
+  return kp([["Collected", rf(T.col), "pos"], ["Spent", rf(T.sp), "neg"], ["Net", rf(T.col - T.sp), rc(T.col - T.sp)], ["Balance at end", rf(run), rc(run)]]) +
+    `<div class="note">Opening balance before ${mLong(ks[0])}: ${rf(before)}${transfers ? ` · Red Dragon transfers in this period: ${fmt(transfers)}` : ""} · Collection rate: ${T.exp ? Math.round(T.col / T.exp * 100) : 0}% of expected</div>` +
+    `<h2>Month by month</h2>` + tbl(["Month", ">Paid", ">Expected", ">Collected", ">Spent", ">Sessions", ">Net", ">Balance"], rows,
+      tr(["Total", "", nm(T.exp), nm(T.col), nm(T.sp), { v: T.ses + (T.free ? ` (${T.free} free)` : ""), c: "r" }, nm(T.col - T.sp), nm(run)], "tot"));
+}
+// 3. Member statement
+function repMember(ks) {
+  const who = $("rMem").value;
+  const rows0 = state.memberMonths.filter(m => norm(m.name) === norm(who) && ks.includes(m.mkey)).sort((a, b) => a.mkey.localeCompare(b.mkey));
+  let run = 0;
+  const rows = rows0.map(m => { run += m.agreed - m.paid; return tr([mLong(m.mkey), nm(m.agreed), nm(m.paid), nm(m.agreed - m.paid, rc(m.paid - m.agreed)), nm(run, run > 0 ? "neg" : "pos"), stTag(m.status)]); });
+  const ag = rows0.reduce((a, m) => a + m.agreed, 0), pd = rows0.reduce((a, m) => a + m.paid, 0);
+  const pays = state.payments.filter(p => norm(p.name) === norm(who) && ks.includes(p.mkey)).sort((a, b) => (a.actual || "").localeCompare(b.actual || ""));
+  return kp([["Agreed", rf(ag)], ["Paid", rf(pd), "pos"], [ag - pd > 0 ? "Still owes" : "Paid ahead", rf(Math.abs(ag - pd)), ag - pd > 0 ? "neg" : "pos"], ["Months", rows0.length]]) +
+    `<h2>Month by month</h2>` + tbl(["Month", ">Agreed", ">Paid", ">This month", ">Running balance", "Status"], rows, tr(["Total", nm(ag), nm(pd), nm(ag - pd), { v: "", c: "r" }, ""], "tot")) +
+    `<div class="note">Running balance: positive = still to pay, negative = paid ahead.</div>` +
+    `<h2>Payments</h2>` + tbl(["Paid on", "For month", "Notes", ">Amount"], pays.map(p => tr([dLabel(p.actual), mLabel(p.mkey), esc(p.notes), nm(p.amount)])), tr(["Total", "", "", nm(pays.reduce((a, p) => a + p.amount, 0))], "tot"));
+}
+// 4. Outstanding dues (net per member: extra paid in one month offsets another)
+function repDues() {
+  const by = {};
+  state.memberMonths.forEach(m => { const k = norm(m.name); (by[k] ||= { name: m.name.trim(), net: 0, months: [] }); by[k].net += m.agreed - m.paid; if (m.status === "Pending" && m.agreed > 0) by[k].months.push(`${mLabel(m.mkey)} (${fmt(m.due)})`); });
+  const all = Object.values(by), owe = all.filter(x => x.net > 0).sort((a, b) => b.net - a.net), ahead = all.filter(x => x.net < 0).sort((a, b) => a.net - b.net);
+  const tot = owe.reduce((a, x) => a + x.net, 0);
+  return kp([["Total to collect", rf(tot), "neg"], ["Members owing", owe.length], ["Paid ahead", rf(-ahead.reduce((a, x) => a + x.net, 0)), "pos"], ["Up to date", all.length - owe.length - ahead.length]]) +
+    `<h2>Members who owe</h2>` + tbl(["Member", "Type", ">Owes", "Unpaid months"], owe.map(x => tr([esc(titleCase(x.name)), isRegular(x.name) ? "Regular" : "Occasional", nm(x.net, "neg"), esc(x.months.join(", "))])), tr(["Total", "", nm(tot), ""], "tot")) +
+    (ahead.length ? `<h2>Paid ahead</h2>` + tbl(["Member", ">Credit"], ahead.map(x => tr([esc(titleCase(x.name)), nm(-x.net, "pos")]))) : "") +
+    `<div class="note">"Owes" is each member's total agreed minus total paid over all months, so extra paid in one month counts against another.</div>`;
+}
+// 5. Expenses & bookings
+function repExpenses(ks) {
+  const ex = state.expenses.filter(e => ks.includes(e.mkey)).sort((a, b) => a.date.localeCompare(b.date));
+  const total = ex.reduce((a, e) => a + e.amount, 0), cats = {};
+  ex.forEach(e => { (cats[e.cat] ||= { a: 0, n: 0 }); cats[e.cat].a += e.amount; cats[e.cat].n++; });
+  const books = ex.filter(e => /book/i.test(e.cat)), free = books.filter(e => e.free).length;
+  const lastPaid = [...books].reverse().find(e => e.amount > 0);
+  return kp([["Total spent", rf(total), "neg"], ["Sessions", books.length], ["Free sessions", free, "pos"], ["Saved by offer", rf(free * (lastPaid ? lastPaid.amount : 0)), "pos"]]) +
+    `<h2>By category</h2>` + tbl(["Category", ">Items", ">Amount", ">Share"], Object.entries(cats).sort((a, b) => b[1].a - a[1].a).map(([c, v]) => tr([esc(c), { v: v.n, c: "r" }, nm(v.a), { v: Math.round(v.a / (total || 1) * 100) + "%", c: "r" }])), tr(["Total", { v: ex.length, c: "r" }, nm(total), { v: "", c: "r" }], "tot")) +
+    `<h2>Sessions per month</h2>` + tbl(["Month", ">Sessions", ">Free", ">Booking cost"], ks.map(k => { const b = books.filter(e => e.mkey === k); return tr([mLong(k), { v: b.length, c: "r" }, { v: b.filter(e => e.free).length, c: "r" }, nm(b.reduce((a, e) => a + e.amount, 0))]); })) +
+    `<h2>All expenses</h2>` + tbl(["Date", "Description", "Category", ">Booking", ">Amount"], ex.map(e => tr([dLabel(e.date), esc(e.desc), esc(e.cat), { v: e.bookingNo ? `#${e.bookingNo}` : "", c: "r" }, e.free ? { v: "FREE", c: "r pos" } : nm(e.amount)])), tr(["Total", "", "", { v: "", c: "r" }, nm(total)], "tot"));
+}
+// 6. Payments received
+function repPayments(ks) {
+  const ps = state.payments.filter(p => ks.includes(p.mkey)).sort((a, b) => a.mkey.localeCompare(b.mkey) || (a.actual || "").localeCompare(b.actual || ""));
+  const total = ps.reduce((a, p) => a + p.amount, 0), trf = ps.filter(p => isTransfer(p.name)).reduce((a, p) => a + p.amount, 0);
+  const byMem = {}; ps.filter(p => !isTransfer(p.name)).forEach(p => { const k = titleCase(p.name); byMem[k] = (byMem[k] || 0) + p.amount; });
+  return kp([["Total received", rf(total), "pos"], ["From members", rf(total - trf)], ["Red Dragon transfers", rf(trf)], ["Payments", ps.length]]) +
+    `<h2>By member</h2>` + tbl(["Member", "Type", ">Paid"], Object.entries(byMem).sort((a, b) => b[1] - a[1]).map(([n, a]) => tr([esc(n), isRegular(n) ? "Regular" : "Occasional", nm(a)])), tr(["Total", "", nm(total - trf)], "tot")) +
+    `<h2>All payments</h2>` + tbl(["For month", "Paid on", "From", "Notes", ">Amount"], ps.map(p => tr([mLabel(p.mkey), dLabel(p.actual), esc(titleCase(p.name)), esc(isTransfer(p.name) ? "Transfer from Red Dragon fund" : p.notes), nm(p.amount)])), tr(["Total", "", "", "", nm(total)], "tot"));
+}
+
+function loadScript(src) { return new Promise((ok, bad) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = bad; document.head.appendChild(el); }); }
+$("rPdf").addEventListener("click", async () => {
+  const r = REPORTS.find(x => x.id === rType), paper = $("rPaper");
+  $("rMsg").textContent = "Preparing PDF…"; $("rPdf").disabled = true;
+  try {
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js");
+    paper.classList.add("fixed");
+    const when = r.month ? $("rMonth").value : r.range ? `${$("rFrom").value} to ${$("rTo").value}` : localISODate();
+    await html2pdf().set({ margin: [10, 8, 12, 8], filename: `Futsal & Cricket - ${r.t}${r.member ? " - " + titleCase($("rMem").value) : ""} - ${when}.pdf`,
+      image: { type: "jpeg", quality: .96 }, html2canvas: { scale: 2, backgroundColor: "#ffffff" }, jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+      pagebreak: { mode: ["css", "legacy"], avoid: ["tr", ".kp", "h2"] } }).from(paper).save();
+    $("rMsg").textContent = "Downloaded.";
+  } catch (e) { $("rMsg").textContent = "Couldn't create the PDF here. Use Print → Save as PDF instead."; }
+  finally { $("rPdf").disabled = false; paper.classList.remove("fixed"); }
+});
+$("rPrint").addEventListener("click", () => window.print());
+
 /* ===== Tabs ===== */
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
-  ["overview", "monthly", "members", "payments", "expenses", "admin"].forEach(n => $("tab-" + n).hidden = t.dataset.tab !== n);
+  ["overview", "monthly", "members", "payments", "expenses", "reports", "admin"].forEach(n => $("tab-" + n).hidden = t.dataset.tab !== n);
+  if (t.dataset.tab === "reports") initReports();
   if (t.dataset.tab !== "admin") { $("pin").value = ""; $("pinMsg").textContent = ""; }
   if (t.dataset.tab === "overview") { const el = $("bars"); el.scrollLeft = el.scrollWidth; }
 }));
