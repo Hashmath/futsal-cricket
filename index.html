@@ -231,43 +231,75 @@
   @media (prefers-reduced-motion: reduce) { .fill, .mcol .b { transition: none; } }
 
   /* ================= Reports ================= */
-  .rpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 0 16px 14px; }
-  .rpick button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); font: 700 13.5px "Inter", Arial, sans-serif; }
-  .rpick button .e { font-size: 20px; }
-  .rpick button small { font-weight: 500; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
-  .rpick button[aria-pressed="true"] { border-color: var(--teal); background: #EEF9F7; box-shadow: 0 0 0 2px rgba(23,195,178,.35); }
+  .rpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; padding: 0 16px 16px; }
+  .rpick button { position: relative; display: grid; grid-template-columns: 42px 1fr; gap: 3px 12px; align-items: center; text-align: left; padding: 12px; border-radius: 16px;
+                  border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); font: 700 14px "Inter", Arial, sans-serif; transition: transform .15s, box-shadow .15s; }
+  .rpick button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(10,20,48,.08); }
+  .rpick .e { grid-row: span 2; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 21px; background: color-mix(in srgb, var(--c) 16%, #fff); }
+  .rpick small { grid-column: 2; font-weight: 500; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+  .rpick .when { position: absolute; top: 8px; right: 10px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+  .rpick button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, #fff); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 40%, transparent); }
+  .rpick button[aria-pressed="true"] .when { color: var(--c); }
+  @media (max-width: 420px) { .rpick { grid-template-columns: 1fr 1fr; gap: 8px; } .rpick button { grid-template-columns: 1fr; padding: 12px 10px; } .rpick .e { grid-row: auto; width: 36px; height: 36px; font-size: 18px; } .rpick small { grid-column: 1; } }
   .rform { padding-top: 0 !important; }
-  .rbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .rbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; padding: 10px; border-radius: 16px;
+          background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(10,20,48,.06); }
   .btn.ghostb { background: #fff; color: var(--navy-700); border: 1px solid var(--line); }
   .rmsg { font-size: 13px; color: var(--muted); }
   .rwrap { margin-bottom: 18px; }
-  .paper { max-width: 794px; margin: 0 auto; background: #fff; color: #121A33; padding: 36px 40px; border-radius: 6px; box-shadow: 0 6px 24px rgba(10,20,48,.12); font: 12.5px/1.45 "Inter", Arial, sans-serif; }
-  .paper h1 { font: 700 24px "Rajdhani", Arial, sans-serif; text-transform: uppercase; letter-spacing: .4px; margin: 0; }
-  .paper .rhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 3px solid #17C3B2; padding-bottom: 12px; margin-bottom: 16px; }
-  .paper .rsub { color: #5E6784; margin-top: 4px; }
-  .paper .rbrand { text-align: right; font-size: 11px; color: #5E6784; }
-  .paper .rbrand b { display: block; color: #1A2B5E; font: 700 15px "Rajdhani", Arial, sans-serif; text-transform: uppercase; }
-  .paper h2 { font: 700 15px "Rajdhani", Arial, sans-serif; text-transform: uppercase; letter-spacing: .4px; color: #1A2B5E; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #DFE4F0; }
-  .paper .kp { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
-  .paper .kp div { border: 1px solid #DFE4F0; border-radius: 8px; padding: 8px 10px; background: #F6F8FD; }
-  .paper .kp span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .6px; color: #5E6784; }
-  .paper .kp b { font: 700 17px "Rajdhani", Arial, sans-serif; }
-  .paper .tw { overflow-x: auto; }
-  .paper table { width: 100%; border-collapse: collapse; margin-top: 4px; }
-  .paper th, .paper td { padding: 5px 8px; border-bottom: 1px solid #EEF1F8; text-align: left; vertical-align: top; }
-  .paper th { background: #EEF2FA; font-size: 10.5px; text-transform: uppercase; letter-spacing: .4px; color: #40486A; }
+
+  .paper { max-width: 820px; margin: 0 auto; background: #fff; color: #121A33; padding: 0 0 26px; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 34px rgba(10,20,48,.14); font: 13px/1.5 "Inter", Arial, sans-serif; }
+  .paper > *:not(.rhead) { margin-left: 32px; margin-right: 32px; }
+  .paper .rhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px 32px 24px; margin-bottom: 18px; color: #fff; position: relative; overflow: hidden;
+    background-color: #0A1430;
+    background-image: radial-gradient(ellipse at 95% -10%, rgba(23,195,178,.45), transparent 55%), radial-gradient(ellipse at 0% 120%, rgba(198,244,50,.2), transparent 55%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'%3E%3Crect x='1' y='1' width='118' height='78'/%3E%3Cline x1='60' y1='0' x2='60' y2='80'/%3E%3Ccircle cx='60' cy='40' r='14'/%3E%3C/g%3E%3C/svg%3E"); }
+  .paper .rhead > * { position: relative; z-index: 1; }
+  .paper h1 { font: 700 27px "Rajdhani", Arial, sans-serif; text-transform: uppercase; letter-spacing: .6px; margin: 0; line-height: 1.1; }
+  .paper .rsub { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.14); color: #D6DEF2; font-size: 12px; font-weight: 600; }
+  .paper .rbrand { display: flex; align-items: center; gap: 10px; text-align: right; font-size: 11.5px; color: #B9C4E4; }
+  .paper .rbrand b { display: block; color: #fff; font: 700 17px "Rajdhani", Arial, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+  .paper .rlogo { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(135deg, #17C3B2, #C6F432); flex: none; }
+  .paper h2 { display: flex; align-items: center; gap: 10px; font: 700 17px "Rajdhani", Arial, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: #1A2B5E; margin-top: 24px; margin-bottom: 10px; }
+  .paper h2::before { content: ""; width: 6px; height: 18px; border-radius: 3px; background: linear-gradient(180deg, #C6F432, #17C3B2); }
+  .paper .kp { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .paper .kp div { position: relative; border-radius: 14px; padding: 12px 14px 12px 16px; background: #F6F8FD; border: 1px solid #E3E8F3; overflow: hidden; }
+  .paper .kp div::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #1A2B5E; }
+  .paper .kp div.k-pos::before { background: #12A36A; } .paper .kp div.k-neg::before { background: #E5484D; } .paper .kp div.k-n::before { background: #1A2B5E; }
+  .paper .kp div.k-pos { background: #F1FBF6; } .paper .kp div.k-neg { background: #FFF5F5; }
+  .paper .kp span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .7px; color: #5E6784; font-weight: 600; }
+  .paper .kp b { display: block; margin-top: 2px; font: 700 23px "Rajdhani", Arial, sans-serif; color: #121A33; }
+  .paper .tw { overflow-x: auto; border: 1px solid #E3E8F3; border-radius: 14px; }
+  .paper table { width: 100%; border-collapse: collapse; }
+  .paper th, .paper td { padding: 8px 12px; text-align: left; vertical-align: middle; }
+  .paper th { background: #EEF2FA; font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: #40486A; font-weight: 700; border-bottom: 1px solid #DDE3F0; }
+  .paper tbody tr:nth-child(even) td { background: #FAFBFE; }
+  .paper tbody td { border-bottom: 1px solid #EEF1F8; }
   .paper td.r, .paper th.r { text-align: right; white-space: nowrap; }
-  .paper tr.tot td { font-weight: 700; background: #F6F8FD; border-top: 2px solid #D5DCEC; }
-  .paper .pos { color: #0E8F83; } .paper .neg { color: #D23C3C; }
-  .paper .tag { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #EEF1F8; }
+  .paper tr.tot td { font-weight: 800; background: #EEF2FA !important; color: #1A2B5E; border-top: 2px solid #D5DCEC; }
+  .paper .pos { color: #0E8F83; font-weight: 600; } .paper .neg { color: #D23C3C; font-weight: 600; }
+  .paper .tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #EEF1F8; color: #40486A; }
   .paper .tag.ok { background: #DDF5F2; color: #0E8F83; } .paper .tag.no { background: #FDE6E6; color: #B42828; } .paper .tag.cr { background: #DCEBFB; color: #1F5A97; }
-  .paper .note { color: #5E6784; font-size: 11px; margin-top: 6px; }
-  .paper .rfoot { margin-top: 24px; padding-top: 8px; border-top: 1px solid #DFE4F0; font-size: 10.5px; color: #7D88AA; display: flex; justify-content: space-between; }
+  .paper .tag.reg { background: #E6F7F5; color: #0E8F83; } .paper .tag.occ { background: #EEF1F8; color: #40486A; } .paper .tag.free { background: #C6F432; color: #0A1430; }
+  .paper .sbar { display: inline-block; width: 70px; height: 7px; border-radius: 4px; background: #E9EDF6; margin-right: 8px; vertical-align: 1px; overflow: hidden; }
+  .paper .sbar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #17C3B2, #C6F432); }
+  .paper .note { margin-top: 10px; padding: 9px 12px; border-radius: 12px; background: #F3F6FC; color: #4B5577; font-size: 11.5px; border-left: 3px solid #17C3B2; }
+  .paper .rfoot { margin-top: 26px; padding-top: 12px; border-top: 1px dashed #DDE3F0; font-size: 11px; color: #7D88AA; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .paper tr, .paper .kp, .paper h2 { page-break-inside: avoid; break-inside: avoid; }
-  @media (max-width: 600px) { .paper { padding: 22px 16px; } .paper .rhead { flex-direction: column; align-items: flex-start; } .paper .rbrand { text-align: left; } }
-  .paper.fixed { width: 794px !important; max-width: none !important; padding: 36px 40px !important; }
-  .paper.fixed .kp { grid-template-columns: repeat(4, 1fr); }
-  .paper.fixed .rhead { flex-direction: row !important; align-items: flex-end !important; } .paper.fixed .rbrand { text-align: right !important; }
+  @media (max-width: 600px) {
+    .paper table { font-size: 11.5px; }
+    .paper th, .paper td { padding: 6px 6px; }
+    .paper th { font-size: 9.5px; letter-spacing: .2px; }
+    .paper .tw { -webkit-overflow-scrolling: touch; }
+  }
+  @media (max-width: 600px) {
+    .paper > *:not(.rhead) { margin-left: 14px; margin-right: 14px; }
+    .paper .rhead { flex-direction: column; align-items: flex-start; padding: 22px 16px 20px; }
+    .paper .rbrand { flex-direction: row-reverse; text-align: left; }
+    .paper h1 { font-size: 23px; } .paper .kp b { font-size: 20px; }
+    .paper th, .paper td { padding: 7px 9px; } .paper .sbar { width: 40px; }
+  }
+  .paper.fixed { width: 794px !important; max-width: none !important; }
   .paper.fixed .tw { overflow: visible; }
   @media print {
     body * { visibility: hidden !important; }
@@ -980,17 +1012,17 @@ function prepareBooking(afterSave) {
 
 /* ===== Reports ===== */
 const REPORTS = [
-  { id: "month", e: "📅", t: "Monthly report", d: "One month: members, payments, expenses, bookings", month: true },
-  { id: "period", e: "📊", t: "Period summary", d: "Month by month: collected, spent, net, balance", range: true },
-  { id: "member", e: "👤", t: "Member statement", d: "One member: agreed, paid and balance by month", range: true, member: true },
-  { id: "dues", e: "🧾", t: "Outstanding dues", d: "Who still has to pay, and for which months" },
-  { id: "expenses", e: "🏟️", t: "Expenses & bookings", d: "Spending by category, sessions and free bookings", range: true },
-  { id: "payments", e: "💵", t: "Payments received", d: "Every payment, including Red Dragon transfers", range: true }
+  { id: "month", e: "📅", c: "#17C3B2", t: "Monthly report", d: "Members, payments, expenses and bookings", month: true },
+  { id: "period", e: "📊", c: "#1A2B5E", t: "Period summary", d: "Collected, spent, net and balance by month", range: true },
+  { id: "member", e: "👤", c: "#3A8BD6", t: "Member statement", d: "One member: agreed, paid and balance", range: true, member: true },
+  { id: "dues", e: "🧾", c: "#E05555", t: "Outstanding dues", d: "Who still has to pay, and for which months" },
+  { id: "expenses", e: "🏟️", c: "#FF8A3D", t: "Expenses & bookings", d: "Categories, sessions and free bookings", range: true },
+  { id: "payments", e: "💵", c: "#0E8F83", t: "Payments received", d: "Every payment, incl. Red Dragon transfers", range: true }
 ];
 let rType = "month";
 function initReports() {
   if (!state) return;
-  $("rPick").innerHTML = REPORTS.map(r => `<button type="button" data-r="${r.id}" aria-pressed="${r.id === rType}"><span class="e">${r.e}</span>${r.t}<small>${r.d}</small></button>`).join("");
+  $("rPick").innerHTML = REPORTS.map(r => `<button type="button" data-r="${r.id}" style="--c:${r.c}" aria-pressed="${r.id === rType}"><span class="e">${r.e}</span><span>${r.t}</span><small>${r.d}</small><span class="when">${r.month ? "Month" : r.range ? "Period" : "Today"}</span></button>`).join("");
   const ks = [...state.months].reverse(), cur = ks[0] || "";
   const fill = (id, keep) => $(id).innerHTML = ks.map(k => `<option value="${k}"${k === keep ? " selected" : ""}>${mLong(k)}</option>`).join("");
   fill("rMonth", $("rMonth").value || cur); fill("rFrom", $("rFrom").value || ks[Math.min(5, ks.length - 1)]); fill("rTo", $("rTo").value || cur);
@@ -1007,7 +1039,7 @@ const rc = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
 const tbl = (head, rows, foot) => `<div class="tw"><table><thead><tr>${head.map(h => `<th${h[0] === ">" ? ' class="r"' : ""}>${h.replace(/^>/, "")}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${head.length}">Nothing in this period.</td></tr>`}</tbody>${foot ? `<tfoot>${foot}</tfoot>` : ""}</table></div>`;
 const tr = (cells, cls = "") => `<tr class="${cls}">${cells.map(c => typeof c === "object" ? `<td class="${c.c || ""}">${c.v}</td>` : `<td>${c}</td>`).join("")}</tr>`;
 const nm = (v, x = "") => ({ v: rf(v), c: "r " + x });
-const kp = items => `<div class="kp">${items.map(([l, v, c]) => `<div><span>${l}</span><b class="${c || ""}">${v}</b></div>`).join("")}</div>`;
+const kp = items => `<div class="kp">${items.map(([l, v, c]) => `<div class="k-${c || "n"}"><span>${l}</span><b class="${c || ""}">${v}</b></div>`).join("")}</div>`;
 const between = (a, b) => state.months.filter(k => k >= (a < b ? a : b) && k <= (a < b ? b : a));
 const stTag = s => `<span class="tag ${s === "Paid" ? "ok" : s === "Credit" ? "cr" : "no"}">${LABEL[s]}</span>`;
 
@@ -1018,7 +1050,7 @@ function buildReport() {
   const period = r.month ? mLong(ks[0]) : r.range ? (ks.length ? `${mLong(ks[0])} – ${mLong(ks[ks.length - 1])}` : "") : "As of " + dLabel(new Date().toISOString().slice(0, 10));
   const now = new Date();
   $("rPaper").innerHTML = `<div class="rhead"><div><h1>${r.t}${r.member ? " · " + esc(titleCase($("rMem").value)) : ""}</h1><div class="rsub">${period} · All amounts in LKR</div></div>
-      <div class="rbrand"><b>🏏 Futsal &amp; Cricket</b>Club fund</div></div>${body}
+      <div class="rbrand"><div><b>Futsal &amp; Cricket</b>Club fund</div><span class="rlogo">🏏</span></div></div>${body}
     <div class="rfoot"><span>Generated ${dLabel(localISODate())}, ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}</span><span>Futsal &amp; Cricket club fund</span></div>`;
   $("rPaper").hidden = false; $("rBar").hidden = false; $("rMsg").textContent = "";
   $("rPaper").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1033,10 +1065,10 @@ function repMonth([k]) {
   const mm = [...s.mm].sort((a, b) => (isRegular(b.name) - isRegular(a.name)) || order[a.status] - order[b.status] || a.name.localeCompare(b.name));
   return kp([["Expected", rf(s.expected)], ["Collected", rf(s.collected), "pos"], ["Spent", rf(s.spent), "neg"], ["Net", rf(s.collected - s.spent), rc(s.collected - s.spent)]]) +
     `<div class="note">${s.paidCount} of ${s.mm.length} members paid · ${s.sessions} sessions booked${free ? ` (${free} free)` : ""}${tr2 ? ` · includes ${fmt(tr2)} from the Red Dragon fund` : ""}</div>` +
-    `<h2>Members</h2>` + tbl(["Member", "Type", ">Agreed", ">Paid", ">Due", "Status"], mm.map(m => tr([esc(titleCase(m.name)), isRegular(m.name) ? "Regular" : "Occasional", nm(m.agreed), nm(m.paid), m.due ? nm(m.due, "neg") : { v: "", c: "r" }, stTag(m.status)])),
-      tr(["Total", "", nm(s.expected), nm(s.mm.reduce((a, m) => a + m.paid, 0)), nm(s.mm.reduce((a, m) => a + m.due, 0)), ""], "tot")) +
+    `<h2>Members</h2>` + tbl(["Member", ">Agreed", ">Paid", ">Due", "Status"], mm.map(m => tr([`${esc(titleCase(m.name))}${isRegular(m.name) ? "" : ` <span class="tag occ">Occasional</span>`}`, nm(m.agreed), nm(m.paid), m.due ? nm(m.due, "neg") : { v: "", c: "r" }, stTag(m.status)])),
+      tr(["Total", nm(s.expected), nm(s.mm.reduce((a, m) => a + m.paid, 0)), nm(s.mm.reduce((a, m) => a + m.due, 0)), ""], "tot")) +
     `<h2>Payments</h2>` + tbl(["Paid on", "From", "Notes", ">Amount"], pays.sort((a, b) => (a.actual || "").localeCompare(b.actual || "")).map(p => tr([dLabel(p.actual), esc(titleCase(p.name)), esc(isTransfer(p.name) ? "Transfer from Red Dragon fund" : p.notes), nm(p.amount)])), tr(["Total", "", "", nm(s.collected)], "tot")) +
-    `<h2>Expenses</h2>` + tbl(["Date", "Description", "Category", ">Booking", ">Amount"], exps.sort((a, b) => a.date.localeCompare(b.date)).map(e => tr([dLabel(e.date), esc(e.desc), esc(e.cat), { v: e.bookingNo ? `#${e.bookingNo}` : "", c: "r" }, e.free ? { v: "FREE", c: "r pos" } : nm(e.amount)])), tr(["Total", "", "", { v: "", c: "r" }, nm(s.spent)], "tot"));
+    `<h2>Expenses</h2>` + tbl(["Date", "Description", "Category", ">Booking", ">Amount"], exps.sort((a, b) => a.date.localeCompare(b.date)).map(e => tr([dLabel(e.date), esc(e.desc), esc(e.cat), { v: e.bookingNo ? `#${e.bookingNo}` : "", c: "r" }, e.free ? { v: `<span class="tag free">FREE</span>`, c: "r" } : nm(e.amount)])), tr(["Total", "", "", { v: "", c: "r" }, nm(s.spent)], "tot"));
 }
 // 2. Period summary
 function repPeriod(ks) {
@@ -1072,7 +1104,7 @@ function repDues() {
   const all = Object.values(by), owe = all.filter(x => x.net > 0).sort((a, b) => b.net - a.net), ahead = all.filter(x => x.net < 0).sort((a, b) => a.net - b.net);
   const tot = owe.reduce((a, x) => a + x.net, 0);
   return kp([["Total to collect", rf(tot), "neg"], ["Members owing", owe.length], ["Paid ahead", rf(-ahead.reduce((a, x) => a + x.net, 0)), "pos"], ["Up to date", all.length - owe.length - ahead.length]]) +
-    `<h2>Members who owe</h2>` + tbl(["Member", "Type", ">Owes", "Unpaid months"], owe.map(x => tr([esc(titleCase(x.name)), isRegular(x.name) ? "Regular" : "Occasional", nm(x.net, "neg"), esc(x.months.join(", "))])), tr(["Total", "", nm(tot), ""], "tot")) +
+    `<h2>Members who owe</h2>` + tbl(["Member", "Type", ">Owes", "Unpaid months"], owe.map(x => tr([esc(titleCase(x.name)), isRegular(x.name) ? `<span class="tag reg">Regular</span>` : `<span class="tag occ">Occasional</span>`, nm(x.net, "neg"), esc(x.months.join(", "))])), tr(["Total", "", nm(tot), ""], "tot")) +
     (ahead.length ? `<h2>Paid ahead</h2>` + tbl(["Member", ">Credit"], ahead.map(x => tr([esc(titleCase(x.name)), nm(-x.net, "pos")]))) : "") +
     `<div class="note">"Owes" is each member's total agreed minus total paid over all months, so extra paid in one month counts against another.</div>`;
 }
@@ -1084,9 +1116,9 @@ function repExpenses(ks) {
   const books = ex.filter(e => /book/i.test(e.cat)), free = books.filter(e => e.free).length;
   const lastPaid = [...books].reverse().find(e => e.amount > 0);
   return kp([["Total spent", rf(total), "neg"], ["Sessions", books.length], ["Free sessions", free, "pos"], ["Saved by offer", rf(free * (lastPaid ? lastPaid.amount : 0)), "pos"]]) +
-    `<h2>By category</h2>` + tbl(["Category", ">Items", ">Amount", ">Share"], Object.entries(cats).sort((a, b) => b[1].a - a[1].a).map(([c, v]) => tr([esc(c), { v: v.n, c: "r" }, nm(v.a), { v: Math.round(v.a / (total || 1) * 100) + "%", c: "r" }])), tr(["Total", { v: ex.length, c: "r" }, nm(total), { v: "", c: "r" }], "tot")) +
+    `<h2>By category</h2>` + tbl(["Category", ">Items", ">Amount", ">Share"], Object.entries(cats).sort((a, b) => b[1].a - a[1].a).map(([c, v]) => tr([esc(c), { v: v.n, c: "r" }, nm(v.a), { v: `<span class="sbar"><i style="width:${Math.round(v.a / (total || 1) * 100)}%"></i></span>${Math.round(v.a / (total || 1) * 100)}%`, c: "r" }])), tr(["Total", { v: ex.length, c: "r" }, nm(total), { v: "", c: "r" }], "tot")) +
     `<h2>Sessions per month</h2>` + tbl(["Month", ">Sessions", ">Free", ">Booking cost"], ks.map(k => { const b = books.filter(e => e.mkey === k); return tr([mLong(k), { v: b.length, c: "r" }, { v: b.filter(e => e.free).length, c: "r" }, nm(b.reduce((a, e) => a + e.amount, 0))]); })) +
-    `<h2>All expenses</h2>` + tbl(["Date", "Description", "Category", ">Booking", ">Amount"], ex.map(e => tr([dLabel(e.date), esc(e.desc), esc(e.cat), { v: e.bookingNo ? `#${e.bookingNo}` : "", c: "r" }, e.free ? { v: "FREE", c: "r pos" } : nm(e.amount)])), tr(["Total", "", "", { v: "", c: "r" }, nm(total)], "tot"));
+    `<h2>All expenses</h2>` + tbl(["Date", "Description", "Category", ">Booking", ">Amount"], ex.map(e => tr([dLabel(e.date), esc(e.desc), esc(e.cat), { v: e.bookingNo ? `#${e.bookingNo}` : "", c: "r" }, e.free ? { v: `<span class="tag free">FREE</span>`, c: "r" } : nm(e.amount)])), tr(["Total", "", "", { v: "", c: "r" }, nm(total)], "tot"));
 }
 // 6. Payments received
 function repPayments(ks) {
@@ -1094,7 +1126,7 @@ function repPayments(ks) {
   const total = ps.reduce((a, p) => a + p.amount, 0), trf = ps.filter(p => isTransfer(p.name)).reduce((a, p) => a + p.amount, 0);
   const byMem = {}; ps.filter(p => !isTransfer(p.name)).forEach(p => { const k = titleCase(p.name); byMem[k] = (byMem[k] || 0) + p.amount; });
   return kp([["Total received", rf(total), "pos"], ["From members", rf(total - trf)], ["Red Dragon transfers", rf(trf)], ["Payments", ps.length]]) +
-    `<h2>By member</h2>` + tbl(["Member", "Type", ">Paid"], Object.entries(byMem).sort((a, b) => b[1] - a[1]).map(([n, a]) => tr([esc(n), isRegular(n) ? "Regular" : "Occasional", nm(a)])), tr(["Total", "", nm(total - trf)], "tot")) +
+    `<h2>By member</h2>` + tbl(["Member", "Type", ">Paid"], Object.entries(byMem).sort((a, b) => b[1] - a[1]).map(([n, a]) => tr([esc(n), isRegular(n) ? `<span class="tag reg">Regular</span>` : `<span class="tag occ">Occasional</span>`, nm(a)])), tr(["Total", "", nm(total - trf)], "tot")) +
     `<h2>All payments</h2>` + tbl(["For month", "Paid on", "From", "Notes", ">Amount"], ps.map(p => tr([mLabel(p.mkey), dLabel(p.actual), esc(titleCase(p.name)), esc(isTransfer(p.name) ? "Transfer from Red Dragon fund" : p.notes), nm(p.amount)])), tr(["Total", "", "", "", nm(total)], "tot"));
 }
 
@@ -1109,7 +1141,7 @@ async function makePdf(paper, filename, accent, footText) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const W = 210, H = 297, M = 14, BOTTOM = H - 16;
   // The built-in PDF font has no "−", "✓", "→" or emoji, so swap them for plain equivalents.
-  const clean = t => String(t || "").replace(/\u2212/g, "-").replace(/\u2713/g, "Yes").replace(/\u2192/g, "->")
+  const clean = t => String(t || "").replace(/\u2212/g, "-").replace(/\u2713\s*/g, "").replace(/\u2192/g, "->")
     .replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
   const GREEN = [14, 138, 87], RED = [200, 50, 58], GREY = [110, 105, 128], INK = [27, 27, 36];
   const tone = el => el && el.classList ? (el.classList.contains("pos") ? GREEN : el.classList.contains("neg") ? RED : null) : null;
